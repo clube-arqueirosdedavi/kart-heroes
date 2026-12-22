@@ -675,6 +675,50 @@
     #runBtn{font-size:clamp(24px,7.4vw,34px);padding:10px 16px}
     .menuBtn{font-size:clamp(14px,4.4vw,20px);padding:10px 4px}
   }
+
+  /* ---------- v8: tamanho dos controles + configurações ---------- */
+  #topRight{position:fixed;z-index:41;top:max(8px,env(safe-area-inset-top));
+    right:calc(10px + env(safe-area-inset-right));display:flex;gap:8px;align-items:stretch}
+  #topRight .iconBtn,#topRight #editCtlBtn{position:static}
+  #settingsBtn svg{width:70%;height:70%}
+  body.editing .tbtn.selected{border-style:solid;border-color:#fff;z-index:3;
+    box-shadow:0 0 0 4px #ffd83d,0 0 26px rgba(255,216,61,.9)}
+  #editSizeBar{margin-top:10px;display:flex;align-items:center;gap:10px;
+    width:min(660px,96vw);
+    background:rgba(10,35,60,.78);border:2px solid rgba(255,255,255,.45);
+    border-radius:999px;padding:7px 14px;color:#fff}
+  #editSizeName{font-weight:900;font-size:clamp(13px,3.6dvh,17px);white-space:nowrap;
+    text-shadow:0 2px 3px rgba(0,0,0,.6)}
+  #editSizeName b{color:#ffd83d}
+  .sizeBtn{width:clamp(38px,10dvh,48px);height:clamp(38px,10dvh,48px);flex:0 0 auto;
+    border-radius:50%;background:linear-gradient(180deg,#ffb340,#f26722);
+    font-size:clamp(22px,6dvh,30px);font-weight:900;line-height:1;
+    box-shadow:0 4px 0 #a83c08;text-shadow:0 2px 2px rgba(0,0,0,.4)}
+  .sizeBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #a83c08}
+  .sizeBtn:disabled{filter:grayscale(.8);opacity:.45}
+  #editSizeRange{flex:1 1 90px;min-width:64px;accent-color:#ffb340;height:28px;touch-action:auto}
+  #editSizePct{font-weight:900;font-size:clamp(14px,4dvh,19px);min-width:3.2em;text-align:center;color:#ffd83d}
+  #btnGas.auto{opacity:.55;border-style:dashed}
+  #settingsOv{z-index:55}
+  #settingsOv .panel h2{font-size:clamp(23px,7vw,40px);white-space:nowrap}
+  @media (orientation:portrait){
+    #editSizeBar{flex-wrap:wrap;justify-content:center;border-radius:24px;gap:6px 10px}
+    #editSizeName{flex:1 1 100%;text-align:center}
+  }
+  .setLabel{font-family:'Luckiest Guy',cursive;font-size:clamp(20px,5.5dvh,28px);
+    letter-spacing:1px;color:#fff;margin:10px 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+  .gasModeRow{display:flex;gap:10px}
+  .gasModeBtn{flex:1;min-width:0;padding:14px 8px;border-radius:18px;background:rgba(255,255,255,.12);
+    border:3px solid rgba(255,255,255,.35);text-align:center}
+  .gasModeBtn .gmTitle{display:block;font-family:'Luckiest Guy',cursive;font-weight:400;
+    font-size:clamp(16px,4.6vw,27px);letter-spacing:.5px;line-height:1.1;
+    text-shadow:0 2px 2px rgba(0,0,0,.45)}
+  .gasModeBtn .gmSub{display:block;font-size:clamp(12px,3.4dvh,15px);font-weight:900;
+    opacity:.85;margin-top:3px}
+  .gasModeBtn.sel{border-color:#ffd83d;background:rgba(255,216,61,.2);
+    box-shadow:0 0 18px rgba(255,216,61,.45)}
+  .gasModeBtn.sel .gmTitle{color:#ffd83d}
+  #settingsDesc{font-size:clamp(14px,4dvh,18px);font-weight:900;line-height:1.35;margin:12px 4px 2px}
 </style>
 </head>
 <body>
@@ -845,16 +889,32 @@
 </div>
 
 <button class="iconBtn hidden" id="pauseBtn" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-<button id="editCtlBtn" aria-label="Editar posição dos botões de controle">✋ Controles</button>
+<div id="topRight">
+<button id="editCtlBtn" aria-label="Editar posição e tamanho dos botões de controle">✋ Controles</button>
+<button class="iconBtn" id="settingsBtn" aria-label="Configurações"><svg viewBox="0 0 24 24"><g fill="#fff"><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(45 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(90 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(135 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(180 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(225 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(270 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="4.4" rx="1.1" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="5.6"/></g><circle cx="12" cy="12" r="2.5" fill="#14406b"/></svg></button>
 <button class="iconBtn" id="soundBtn" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 24 24" id="soundIco"><path d="M3 9v6h4l6 5V4L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg></button>
+</div>
 <div id="verBadge">versão 1.0</div>
 
 <div class="overlay hidden" id="pauseOv">
   <div class="panel"><h2>PAUSA</h2>
     <button class="bigBtn" id="resumeBtn">Continuar</button>
     <button class="ghostBtn" id="pauseEditBtn">✋ Editar controles</button>
+    <button class="ghostBtn" id="pauseSettingsBtn">⚙ Configurações</button>
     <button class="ghostBtn" id="restartBtn">Recomeçar corrida</button>
     <button class="ghostBtn" id="quitBtn">Voltar ao menu</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="settingsOv">
+  <div class="panel"><h2>CONFIGURAÇÕES</h2>
+    <div class="setLabel">Aceleração</div>
+    <div class="gasModeRow">
+      <button class="gasModeBtn" id="gasAutoBtn"><span class="gmTitle">AUTOMÁTICA</span><span class="gmSub">o kart acelera sozinho</span></button>
+      <button class="gasModeBtn" id="gasManualBtn"><span class="gmTitle">MANUAL</span><span class="gmSub">segurar o botão ACELERAR</span></button>
+    </div>
+    <p id="settingsDesc"></p>
+    <button class="bigBtn" id="settingsDoneBtn">Pronto ✓</button>
   </div>
 </div>
 
@@ -868,7 +928,14 @@
 
 <div id="editOv" class="hidden">
   <h2>EDITAR CONTROLES</h2>
-  <p id="editHint">Arraste cada botão para o lugar que você quiser.</p>
+  <p id="editHint">Arraste cada botão para o lugar que você quiser. Toque num botão e ajuste o tamanho:</p>
+  <div id="editSizeBar">
+    <span id="editSizeName">Tamanho: <b>ACELERAR</b></span>
+    <button class="sizeBtn" id="editSizeMinus" aria-label="Diminuir o botão selecionado">−</button>
+    <input type="range" id="editSizeRange" min="60" max="180" step="5" value="100" aria-label="Tamanho do botão selecionado">
+    <button class="sizeBtn" id="editSizePlus" aria-label="Aumentar o botão selecionado">+</button>
+    <span id="editSizePct">100%</span>
+  </div>
   <div id="editBar">
     <button id="editResetBtn">Restaurar padrão</button>
     <button id="editDoneBtn">Pronto ✓</button>
@@ -939,11 +1006,27 @@ var KART_ORDER=[2,1,3,0]; /* grátis → 450 → 800 → CTR 1200 */
 var KART_PAINT=['#2563eb','#16a34a','#9333ea','#f97316','#ec4899','#1f2937',
                 '#84cc16','#facc15','#dc2626','#06b6d4','#f8fafc','#14b8a6'];
 /* ---------- nível de dificuldade ---------- */
+/* rewards = moedas SÓ da corrida solo (JOGAR), só os 3 primeiros.
+   Duelo e sala cheia não pagam moedas para ninguém.
+   ai = inteligência do computador por categoria (sem esperar ninguém:
+   nada de frear de propósito ou entregar a corrida). */
 var LEVELS={
- facil:  {name:'Fácil',  skillMin:0.80,skillMax:0.875,budgetMin:0,budgetMax:3, rewards:[0,0,0]},
- medio:  {name:'Médio',  skillMin:0.94,skillMax:1.0,  budgetMin:3,budgetMax:11,rewards:[90,60,40]},
- dificil:{name:'Difícil',skillMin:1.0, skillMax:1.06, budgetMin:9,budgetMax:17,rewards:[180,120,80]}
+ facil:{name:'Fácil',skillMin:0.80,skillMax:0.875,budgetMin:0,budgetMax:3,rewards:[0,0,0],
+   ai:{steer:1.35,look:0.78,wander:2.1,line:0,apex:0,avoid:16,curveBrake:1.3,minFac:0.45,
+       brakeMargin:3,driftDiff:0.95,errMin:2.5,errMax:5,errLat:3.2,smart:false,holdMax:0}},
+ medio:{name:'Médio',skillMin:0.94,skillMax:1.0,budgetMin:4,budgetMax:12,rewards:[90,60,40],
+   ai:{steer:1.95,look:1.0,wander:0.65,line:5.5,apex:3.4,avoid:30,curveBrake:0.95,minFac:0.52,
+       brakeMargin:4.5,driftDiff:0.58,errMin:9,errMax:16,errLat:1.6,smart:true,holdMax:6}},
+ dificil:{name:'Difícil',skillMin:1.0,skillMax:1.06,budgetMin:11,budgetMax:19,rewards:[180,120,80],
+   ai:{steer:2.35,look:1.14,wander:0.22,line:7.2,apex:4.0,avoid:44,curveBrake:0.76,minFac:0.58,
+       brakeMargin:6.5,driftDiff:0.46,errMin:20,errMax:36,errLat:0.9,smart:true,holdMax:4}}
 };
+function aiKartForLevel(){
+  /* equipamento do computador acompanha a categoria */
+  var pool=raceLevel==='dificil'?[0,0,0,3,2]:
+           raceLevel==='facil'?[2,1,2,3]:[0,1,2,3];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
 var LAPS=5;
 /* ---------- garagem: peças e cores ---------- */
 var UPGRADES=[
@@ -965,13 +1048,13 @@ var KART_COLORS=[
   {hex:'#06b6d4',price:300},{hex:'#f97316',price:300},{hex:'#111827',price:450},
   {hex:'#f8fafc',price:450}
 ];
-/* moedas: só no Médio/Difícil e só para os 3 primeiros (ver LEVELS) */
+/* moedas: só no solo, Médio/Difícil, só os 3 primeiros (ver LEVELS) */
 
 /* ---------- progresso salvo no aparelho ---------- */
 var profile={coins:0,name:'',owned:[false,true,false,false,false,false],char:START_CHAR,track:0,
   tracksUnlocked:1,kart:2,kartsOwned:[false,false,true,false],level:'medio',
   upgrades:{motor:0,direcao:0,pneus:0,escapamento:0,aerofolio:0},
-  color:'#16a34a',colorsOwned:['#2563eb','#dc2626','#16a34a']};
+  color:'#16a34a',colorsOwned:['#2563eb','#dc2626','#16a34a'],autoGas:false};
 try{
   var saved=JSON.parse(localStorage.getItem('kartHeroisV2')||'null');
   if(saved&&typeof saved==='object'){
@@ -994,6 +1077,7 @@ try{
       profile.colorsOwned=saved.colorsOwned;
     if(typeof saved.color==='string'&&profile.colorsOwned.indexOf(saved.color)>=0)
       profile.color=saved.color;
+    if(typeof saved.autoGas==='boolean')profile.autoGas=saved.autoGas;
   }
 }catch(e){}
 function saveProfile(){try{localStorage.setItem('kartHeroisV2',JSON.stringify(profile));}catch(e){}}
@@ -1391,7 +1475,7 @@ function buildTrack(idx){
     var p=trackPointAt(u*trackLen,lat);
     var mesh=new THREE.Mesh(geo,mat);mesh.position.set(p.x,1.25,p.z);mesh.castShadow=true;
     worldGroup.add(mesh);
-    itemBoxes.push({id:bi*3+li,mesh:mesh,active:true,timer:0,baseY:1.25,phase:Math.random()*6.28});
+    itemBoxes.push({id:bi*3+li,s:u*trackLen,lat:lat,mesh:mesh,active:true,timer:0,baseY:1.25,phase:Math.random()*6.28});
   });});
   buildRampsObstacles(T,idx);
 }
@@ -1717,7 +1801,7 @@ function makeRacer(idx,charIdx,charGltf){
     renderPos:new THREE.Vector3(),renderHeading:0,lastIdx:0,progress:0,place:idx+1,slot:idx,
     finished:false,finishTime:0,role:'off',attrs:attrsOf(charIdx,{},0),upgrades:{},
     item:null,roulette:0,rouletteT:0,boost:0,spin:0,shield:0,slow:0,driftCharge:0,drifting:false,
-    aiOffset:0,aiSkill:1,aiUseT:0,offroad:false,lean:0,
+    aiOffset:0,aiSkill:1,aiUseT:0,aiErrT:3,aiErr:0,aiErrDur:0,offroad:false,lean:0,
     y:0,vy:0,airborne:false,obstCd:0,onIce:false,
     netPos:null,netHeading:0,netSpeed:0,netAt:0,netY:0};
   buildKartFor(r,0);
@@ -1809,7 +1893,7 @@ function makeThumb(r){
 var state='loading'; /* loading | menu | countdown | racing | paused | finished */
 var screen='menu';   /* menu | garage | shop | char | tracks | duel | room */
 var selected=profile.char,player=null,raceTime=0,countT=0,countStage=0,finishWait=0;
-var raceMode='solo',raceRewarded=false,startAtMs=0;
+var raceMode='solo',raceRewarded=false,startAtMs=0,duelWalkover=false;
 var spectator=false,hostGone=false;
 function isNetRace(){return raceMode==='duel'||raceMode==='room';}
 function iSimulateAI(){return raceMode==='solo'||duel.role==='host'||hostGone;}
@@ -1918,7 +2002,7 @@ function randomUpgrades(budget){
 }
 function setupRace(cfg){
   cfg=cfg||{};
-  raceMode=cfg.mode||'solo';raceRewarded=false;hostGone=false;specEndT=0;
+  raceMode=cfg.mode||'solo';raceRewarded=false;hostGone=false;specEndT=0;duelWalkover=false;
   spectator=!!cfg.spectator;
   raceLevel=(cfg.level&&LEVELS[cfg.level])?cfg.level:profile.level;
   var LV=LEVELS[raceLevel];
@@ -1945,8 +2029,9 @@ function setupRace(cfg){
     finishSetupRace();
     return;
   }
-  /* no duelo, anfitrião usa a 1ª cópia do herói e o convidado a 2ª:
-     assim os 8 do computador são os mesmos nos dois aparelhos */
+  /* duelo é SÓ os 2 jogadores, sem kart do computador completando.
+     Anfitrião usa a 1ª cópia do herói e o convidado a 2ª, para os dois
+     poderem usar o mesmo personagem. */
   player=(raceMode==='duel'&&duel.role==='guest')?racers[6+selected]:racers[selected];
   player.role='player';player.netId=null;
   player.displayName=profile.name||'Jogador';
@@ -1964,10 +2049,11 @@ function setupRace(cfg){
     paintKart(remoteRacer,cfg.remote.color||KART_PAINT[remoteRacer.idx%KART_PAINT.length]);
     applyKartVisual(remoteRacer);
   }
-  /* pilotos do computador: 9 no geral, 8 no duelo.
+  /* pilotos do computador: 9 no solo, NENHUM no duelo.
      O personagem surpresa só aparece se já tiver sido comprado. */
   var aiPool;
-  if(cfg.ai&&cfg.ai.length){
+  if(raceMode==='duel'){aiPool=[];}
+  else if(cfg.ai&&cfg.ai.length){
     aiPool=cfg.ai.map(function(c){return racers[c.idx];});
   }else{
     var cands=racers.filter(function(r){
@@ -1976,14 +2062,14 @@ function setupRace(cfg){
       return true;});
     /* variedade: 1ª cópia de cada um primeiro, depois embaralha */
     cands.sort(function(a,b){return (a.idx<6?0:1)-(b.idx<6?0:1)||Math.random()-0.5;});
-    aiPool=cands.slice(0,raceMode==='duel'?8:9);
+    aiPool=cands.slice(0,9);
   }
   var nAI=aiPool.length;
   aiPool.forEach(function(r,i){
     var c=(cfg.ai&&cfg.ai[i])||null;
     r.role='ai';r.netId=null;
     r.displayName=r.idx<6?r.char.name:RIVAL_NAMES[r.charIdx];
-    var kartIdx=c?(c.kart||0):Math.floor(Math.random()*4);
+    var kartIdx=c?(c.kart||0):aiKartForLevel();
     buildKartFor(r,kartIdx);
     var budget=nAI>1?Math.round(LV.budgetMin+(LV.budgetMax-LV.budgetMin)*i/(nAI-1)):LV.budgetMax;
     r.upgrades=c?Object.assign({},c.upgrades):randomUpgrades(budget);
@@ -1997,11 +2083,9 @@ function setupRace(cfg){
   racers.forEach(function(r){if(raceRacers.indexOf(r)<0){r.role='off';r.group.visible=false;}});
   /* lugares no grid */
   if(raceMode==='duel'){
-    var hostSlot=4,guestSlot=5;
-    player.slot=(duel.role==='host')?hostSlot:guestSlot;
-    if(remoteRacer)remoteRacer.slot=(duel.role==='host')?guestSlot:hostSlot;
-    var aiSlots=[0,1,2,3,6,7,8,9];
-    aiPool.forEach(function(r,i){r.slot=aiSlots[i];});
+    /* os dois lado a lado na primeira fila do grid */
+    player.slot=(duel.role==='host')?0:1;
+    if(remoteRacer)remoteRacer.slot=(duel.role==='host')?1:0;
   }else{
     player.slot=9;
     aiPool.forEach(function(r,i){r.slot=i;});
@@ -2017,6 +2101,7 @@ function finishSetupRace(){
     r.vel.set(0,0,0);r.speed=0;r.lap=1;r.finished=false;r.finishTime=0;
     r.item=null;r.roulette=0;r.boost=0;r.spin=0;r.shield=0;r.slow=0;
     r.driftCharge=0;r.drifting=false;r.steerVis=0;r.lean=0;r.aiUseT=0;
+    r.aiErrT=1.5+Math.random()*4;r.aiErr=0;r.aiErrDur=0;
     r.y=0;r.vy=0;r.airborne=false;r.obstCd=0;r.onIce=false;
     var near=nearestOnTrack(r.pos,Math.floor(((s%trackLen)+trackLen)%trackLen/SEG));
     r.lastIdx=near.idx;r.progress=s;r.place=r.slot+1;
@@ -2053,9 +2138,13 @@ function startCountdown(cfg){
   $('resultOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
   $('hud').classList.remove('hidden');$('touch').classList.remove('hidden');
   $('coinBox').classList.add('hidden');$('editCtlBtn').classList.add('hidden');$('verBadge').classList.add('hidden');
+  $('settingsBtn').classList.add('hidden');$('settingsOv').classList.add('hidden');
   $('pauseBtn').classList.remove('hidden');
-  var portrait=window.innerHeight>window.innerWidth,back=portrait?14.5:10.5;
-  camera.position.set(player.pos.x-Math.sin(player.heading)*back,portrait?6.2:4.6,
+  applyGasMode();
+  var portrait=window.innerHeight>window.innerWidth;
+  var back=spectator?(portrait?14.5:10.5):(portrait?8.8:6.8);
+  var camH=spectator?(portrait?6.2:4.6):(portrait?4.4:3.25);
+  camera.position.set(player.pos.x-Math.sin(player.heading)*back,camH,
                       player.pos.z-Math.cos(player.heading)*back);
   if(cfg.instant){ /* espectador entrando no meio da corrida */
     state='racing';raceTime=cfg.raceTime||0;hideCenter();return;
@@ -2343,39 +2432,104 @@ function driveRacer(r,dt,ctrl){
     if(r===player)onPlayerFinish();
   }
 }
+function aiLatOf(r){
+  var p=trackPts[r.lastIdx],n=trackNor[r.lastIdx];
+  return (r.pos.x-p.x)*n.x+(r.pos.z-p.z)*n.z;
+}
 function aiControl(r,dt){
-  var look=16+Math.abs(r.speed)*0.85;
+  var A=LEVELS[raceLevel].ai;
+  var myS=((r.progress%trackLen)+trackLen)%trackLen;
+  var look=(15+Math.abs(r.speed)*0.85)*A.look;
   var targetS=r.progress+look;
-  var lat=r.aiOffset+Math.sin(raceTime*0.35+r.idx*2.2)*1.5;
-  for(var oi=0;oi<obstacles.length;oi++){var ob=obstacles[oi];
-    if(ob.type==='ice')continue;
-    var dsO=ob.s-(((r.progress%trackLen)+trackLen)%trackLen);
-    if(dsO<-trackLen/2)dsO+=trackLen; if(dsO>trackLen/2)dsO-=trackLen;
-    if(dsO>2&&dsO<34&&Math.abs(ob.lat-lat)<2.9)
-      lat=clamp(ob.lat+(lat>=ob.lat?3.6:-3.6),-4.8,4.8);}
-  for(var ri2=0;ri2<ramps.length;ri2++){var rp2=ramps[ri2];
-    var dsR2=rp2.s-(((r.progress%trackLen)+trackLen)%trackLen);
+  /* linha de corrida: mira o lado de dentro da curva que vem aí
+     (lateral positiva = esquerda; curva p/ esquerda pede lat positiva) */
+  var dhAhead=angDiff(trackHeadingAt(targetS+26),trackHeadingAt(targetS-12));
+  var lat=clamp(dhAhead*A.line,-A.apex,A.apex)+r.aiOffset*(A.smart?0.35:1)
+        +Math.sin(raceTime*0.35+r.idx*2.2)*A.wander;
+  /* buscar caixa de poder quando está sem item */
+  if(A.smart&&!r.item&&r.roulette<=0){
+    var bestBox=null,bestDs=1e9;
+    itemBoxes.forEach(function(box){
+      if(!box.active)return;
+      var dsB=box.s-myS;if(dsB<-trackLen/2)dsB+=trackLen;if(dsB>trackLen/2)dsB-=trackLen;
+      if(dsB>7&&dsB<52&&dsB<bestDs){bestDs=dsB;bestBox=box;}});
+    if(bestBox)lat=bestBox.lat;
+  }
+  /* disputar posição: kart logo à frente, passa pelo lado com espaço */
+  if(A.smart){
+    var myLat=aiLatOf(r);
+    raceRacers.forEach(function(o){
+      if(o===r||o.finished)return;
+      var gap=o.progress-r.progress;
+      if(gap>0.5&&gap<11){
+        var oLat=aiLatOf(o);
+        if(Math.abs(oLat-lat)<2.5){
+          var side=(lat>=oLat)?1:-1;
+          if(oLat+side*3.3>5.1||oLat+side*3.3<-5.1)side=-side;
+          lat=clamp(oLat+side*3.3,-5.1,5.1);
+        }
+      }});
+  }
+  /* rampa: médio/difícil alinham para voar */
+  if(A.smart)for(var ri2=0;ri2<ramps.length;ri2++){var rp2=ramps[ri2];
+    var dsR2=rp2.s-myS;
     if(dsR2<-trackLen/2)dsR2+=trackLen; if(dsR2>trackLen/2)dsR2-=trackLen;
-    if(dsR2>4&&dsR2<36&&Math.abs(rp2.lat-lat)<3.4)lat=rp2.lat;}
+    if(dsR2>4&&dsR2<38&&Math.abs(rp2.lat-lat)<3.6)lat=rp2.lat;}
+  /* desviar de obstáculos (gelo incluso p/ quem é esperto) */
+  for(var oi=0;oi<obstacles.length;oi++){var ob=obstacles[oi];
+    if(ob.type==='ice'&&!A.smart)continue;
+    var dsO=ob.s-myS;
+    if(dsO<-trackLen/2)dsO+=trackLen; if(dsO>trackLen/2)dsO-=trackLen;
+    var clear=2.5+(ob.r||1.2);
+    if(dsO>2&&dsO<A.avoid&&Math.abs(ob.lat-lat)<clear){
+      var side2=(lat>=ob.lat)?1:-1;
+      if(ob.lat+side2*clear>5.2||ob.lat+side2*clear<-5.2)side2=-side2;
+      lat=clamp(ob.lat+side2*clear,-5.2,5.2);}}
+  /* erros: frequentes no Fácil, raros no Difícil */
+  r.aiErrT-=dt;
+  if(r.aiErrT<=0){
+    r.aiErr=(Math.random()<0.5?-1:1)*(0.6+Math.random()*0.7)*A.errLat;
+    r.aiErrDur=0.7+Math.random()*0.9;
+    r.aiErrT=A.errMin+Math.random()*(A.errMax-A.errMin);
+  }
+  if(r.aiErrDur>0){r.aiErrDur-=dt;lat=clamp(lat+r.aiErr,-5.4,5.4);}
   var tp=trackPointAt(targetS,lat);
   var desired=Math.atan2(tp.x-r.pos.x,tp.z-r.pos.z);
   var diff=angDiff(desired,r.heading);
-  var steer=-clamp(diff*1.9,-1,1); /* mesmo sentido do jogador: + = direita */
+  var steer=-clamp(diff*A.steer,-1,1); /* mesmo sentido do jogador: + = direita */
   var h1=trackHeadingAt(r.progress+14),h2=trackHeadingAt(r.progress+46);
   var curveAmt=Math.abs(angDiff(h2,h1));
   var at=r.attrs;
-  var curveFac=clamp(1.10-curveAmt*(0.80-(at.dir+at.ade)*0.024),0.5,1);
+  var curveFac=clamp(1.10-curveAmt*(0.80-(at.dir+at.ade)*0.024)*A.curveBrake,A.minFac,1);
+  /* velocidade só do equipamento e da categoria: sem esperar quem vem
+     atrás nem frear de propósito para entregar a corrida */
   var targetSpeed=(26+at.vel*0.85)*r.aiSkill*curveFac;
-  if(player&&r!==player){
-    var gap=r.progress-player.progress;
-    targetSpeed*=clamp(1-gap*0.0004,0.95,1.06);
-  }
   if(r.boost>0)targetSpeed+=10+at.tur*0.8;
   if(r.slow>0)targetSpeed*=0.52;
-  var gas=r.speed<targetSpeed,brake=r.speed>targetSpeed+4.5;
-  var drift=Math.abs(diff)>0.62&&r.speed>17;
-  if(r.item){r.aiUseT-=dt;if(r.aiUseT<=0){usePower(r);}}
+  var gas=r.speed<targetSpeed+0.8,brake=r.speed>targetSpeed+A.brakeMargin;
+  var drift=r.speed>16&&(Math.abs(diff)>A.driftDiff||
+    (A.smart&&curveAmt>0.55&&Math.abs(steer)>0.35));
+  if(r.item){
+    r.aiUseT-=dt;
+    if(r.aiUseT<=0){
+      if(!A.smart||r.aiUseT<-A.holdMax||aiPowerMoment(r,curveAmt))usePower(r);
+    }
+  }
   return {steer:steer,gas:gas,brake:brake,drift:drift};
+}
+function aiPowerMoment(r,curveAmt){
+  /* médio/difícil usam o poder na hora certa */
+  var ahead=1e9,behind=1e9;
+  raceRacers.forEach(function(o){
+    if(o===r||o.finished)return;
+    var g=o.progress-r.progress;
+    if(g>0)ahead=Math.min(ahead,g);else behind=Math.min(behind,-g);});
+  if(r.item==='turbo')return curveAmt<0.38||ahead>60;
+  if(r.item==='missil')return ahead<125;
+  if(r.item==='casca')return behind<30||r.place===1;
+  if(r.item==='escudo')return behind<45||ahead<45;
+  if(r.item==='raio')return r.place>=3||behind<22;
+  return true;
 }
 function respawnPlayer(){
   if(state!=='racing'||!player)return;
@@ -2394,6 +2548,19 @@ function checkSpectatorEnd(dt){
     if(done>=raceRacers.length||specEndT>4)showResults();
   }
 }
+function endDuelWalkover(){
+  if(raceMode!=='duel'||spectator||duelWalkover)return;
+  if(state!=='racing'&&state!=='countdown')return;
+  if(remoteRacer&&remoteRacer.finished)return; /* rival já tinha chegado */
+  duelWalkover=true;
+  if(player.finished){finishWait=Math.min(finishWait||0.4,0.4);return;}
+  player.finished=true;player.finishTime=raceTime;
+  if(remoteRacer){remoteRacer.finished=true;remoteRacer.finishTime=raceTime+1;}
+  updatePlaces();
+  AudioSys.fanfare();AudioSys.engine(0,false);
+  toast('O rival saiu — você venceu!');
+  if(state==='countdown')showResults();else finishWait=1.2;
+}
 function onPlayerFinish(){
   if(spectator)return;
   AudioSys.fanfare();AudioSys.engine(0,false);
@@ -2404,7 +2571,7 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function showResults(){
   if(state==='finished')return;
-  state='finished';
+  state='finished';hideCenter();
   var sorted=updatePlaces();
   $('resultTitle').textContent=spectator?'🏆 PÓDIO FINAL!':
     (player.place===1?'🏆 VOCÊ VENCEU!':'FIM DA CORRIDA!');
@@ -2414,11 +2581,12 @@ function showResults(){
       (r.thumb?'<img src="'+r.thumb+'" alt="">':'')+
       '<span>'+esc(r.displayName)+(!spectator&&r===player?' (você)':'')+'</span></div>';
   }).join('');
-  $('againBtn').classList.toggle('hidden',spectator);
+  $('againBtn').classList.toggle('hidden',spectator||duelWalkover);
   if(spectator){$('resultUnlock').innerHTML='';$('resultCoins').textContent='';}
   else if(!raceRewarded){
     raceRewarded=true;
-    var gain=LEVELS[raceLevel].rewards[player.place-1]||0;
+    /* moedas SÓ na corrida solo; duelo e sala cheia não pagam nada */
+    var gain=raceMode==='solo'?(LEVELS[raceLevel].rewards[player.place-1]||0):0;
     profile.coins+=gain;
     /* vencer em 1º desbloqueia a próxima pista (vale em qualquer nível) */
     var unlockMsg='';
@@ -2431,8 +2599,10 @@ function showResults(){
         [0xffd83d,0xec4899,0x38bdf8,0x22c55e,0xa855f7][ci],6,1.1,5);
     }
     saveProfile();
-    $('resultUnlock').innerHTML=unlockMsg;
-    $('resultCoins').textContent='● +'+gain+' moedas  (saldo: '+profile.coins+')';
+    $('resultUnlock').innerHTML=(duelWalkover?'O rival saiu do duelo.':'')+
+      (duelWalkover&&unlockMsg?'<br>':'')+unlockMsg;
+    $('resultCoins').textContent=raceMode==='solo'
+      ?'● +'+gain+' moedas  (saldo: '+profile.coins+')':'';
   }
   $('resultOv').classList.remove('hidden');
   $('touch').classList.add('hidden');$('pauseBtn').classList.add('hidden');
@@ -2471,7 +2641,7 @@ function updateHUD(){
     $('posNum').innerHTML='👁';
     $('lapTxt').textContent='Volta '+player.lap+'/'+LAPS+' · '+player.displayName;
   }else{
-    $('posNum').innerHTML=player.place+'<small>º/10</small>';
+    $('posNum').innerHTML=player.place+'<small>º/'+raceRacers.length+'</small>';
     $('lapTxt').textContent=player.finished?'Chegou!':('Volta '+player.lap+'/'+LAPS);
   }
   if(raceMode==='room'||spectator)updateStandings(updatePlaces());
@@ -2500,7 +2670,13 @@ $('btnRespawn').addEventListener('pointerdown',function(e){if(editingControls)re
 var keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
   ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ShiftLeft:'drift',ShiftRight:'drift'};
 window.addEventListener('keydown',function(e){
-  if(editingControls){if(e.code==='Escape')closeControlEditor();return;}
+  if(editingControls){
+    if(e.code==='Escape')closeControlEditor();
+    else if(e.code==='Equal'||e.code==='NumpadAdd')setCtlScale(selectedCtl,ctlScale(selectedCtl)+0.1);
+    else if(e.code==='Minus'||e.code==='NumpadSubtract')setCtlScale(selectedCtl,ctlScale(selectedCtl)-0.1);
+    return;}
+  if(!$('settingsOv').classList.contains('hidden')){
+    if(e.code==='Escape')closeSettings();return;}
   AudioSys.init();AudioSys.resume();
   if(keyMap[e.code]){input[keyMap[e.code]]=true;e.preventDefault();}
   if(e.code==='Space'){e.preventDefault();if(player)usePower(player);}
@@ -2531,22 +2707,53 @@ $('soundBtn').addEventListener('click',function(){
   if(AudioSys.muted)AudioSys.engine(0,false);
 });
 
-/* ---------- editar o local dos botões de controle ----------
-   Posições salvas no aparelho em fração da tela (vale p/ qualquer tamanho).
-   Arrastar no editor; "Restaurar padrão" volta ao layout original. */
+/* ---------- editar posição e tamanho dos botões de controle ----------
+   Salvo no aparelho: posição em fração da tela + escala do tamanho
+   (vale p/ qualquer celular). Arrastar muda o lugar; tocar seleciona e
+   − / + (ou a barrinha) aumenta/diminui. "Restaurar padrão" volta tudo. */
 var CTL_IDS=['btnLeft','btnRight','btnRespawn','btnPower','btnDrift','btnBrake','btnGas'];
+var CTL_NAMES={btnLeft:'◀ ESQUERDA',btnRight:'DIREITA ▶',btnRespawn:'↺ VOLTAR',
+  btnPower:'PODER',btnDrift:'DRIFT',btnBrake:'FREIO',btnGas:'ACELERAR'};
+var CTL_MIN=0.6,CTL_MAX=1.8;
 var ctlLayout=null;
 try{ctlLayout=JSON.parse(localStorage.getItem('kartHeroisControlesV1')||'null');}catch(e){}
-var editingControls=false,editReturn='menu';
+var editingControls=false,editReturn='menu',selectedCtl='btnGas';
+function ctlScale(id){
+  var p=ctlLayout&&ctlLayout[id];
+  return (p&&isFinite(p.s))?clamp(p.s,CTL_MIN,CTL_MAX):1;
+}
 function applyControlLayout(){
   CTL_IDS.forEach(function(id){
-    var el=$(id),p=ctlLayout&&ctlLayout[id];
+    var el=$(id),p=ctlLayout&&ctlLayout[id],sc=ctlScale(id);
     if(p&&isFinite(p.x)&&isFinite(p.y)){
       el.style.left=(clamp(p.x,0,1)*100)+'%';el.style.top=(clamp(p.y,0,1)*100)+'%';
-      el.style.right='auto';el.style.bottom='auto';el.style.transform='translate(-50%,-50%)';
+      el.style.right='auto';el.style.bottom='auto';
+      el.style.transform='translate(-50%,-50%) scale('+sc+')';
     }else{
-      el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';el.style.transform='';
+      el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';
+      el.style.transform=sc!==1?'scale('+sc+')':'';
     }});
+}
+function updateEditSizeUI(){
+  var sc=ctlScale(selectedCtl),pct=Math.round(sc*100);
+  $('editSizeName').innerHTML='Tamanho: <b>'+CTL_NAMES[selectedCtl]+'</b>';
+  $('editSizePct').textContent=pct+'%';
+  $('editSizeRange').value=pct;
+  $('editSizeMinus').disabled=sc<=CTL_MIN+0.001;
+  $('editSizePlus').disabled=sc>=CTL_MAX-0.001;
+}
+function selectCtl(id){
+  selectedCtl=id;
+  CTL_IDS.forEach(function(cid){$(cid).classList.toggle('selected',cid===id);});
+  updateEditSizeUI();
+}
+function setCtlScale(id,sc){
+  sc=clamp(Math.round(sc*100)/100,CTL_MIN,CTL_MAX);
+  if(!ctlLayout)ctlLayout={};
+  if(!ctlLayout[id])ctlLayout[id]={};
+  ctlLayout[id].s=sc;
+  applyControlLayout();saveControlLayout();
+  if(id===selectedCtl)updateEditSizeUI();
 }
 function saveControlLayout(){
   try{localStorage.setItem('kartHeroisControlesV1',JSON.stringify(ctlLayout));}catch(e){}
@@ -2554,7 +2761,7 @@ function saveControlLayout(){
 function snapshotControls(){
   var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,o={};
   CTL_IDS.forEach(function(id){var r=$(id).getBoundingClientRect();
-    o[id]={x:(r.left+r.width/2)/w,y:(r.top+r.height/2)/h};});
+    o[id]={x:(r.left+r.width/2)/w,y:(r.top+r.height/2)/h,s:ctlScale(id)};});
   return o;
 }
 function positionCtl(el,cx,cy){
@@ -2562,13 +2769,15 @@ function positionCtl(el,cx,cy){
   var r=el.getBoundingClientRect(),hw=r.width/2,hh=r.height/2;
   var x=clamp(cx,hw+2,Math.max(hw+2,w-hw-2)),y=clamp(cy,hh+2,Math.max(hh+2,h-hh-2));
   el.style.left=(x/w*100)+'%';el.style.top=(y/h*100)+'%';
-  el.style.right='auto';el.style.bottom='auto';el.style.transform='translate(-50%,-50%)';
+  el.style.right='auto';el.style.bottom='auto';
+  el.style.transform='translate(-50%,-50%) scale('+ctlScale(el.id)+')';
 }
 CTL_IDS.forEach(function(id){
   var el=$(id);
   el.addEventListener('pointerdown',function(e){
     if(!editingControls)return;
     e.preventDefault();e.stopPropagation();
+    selectCtl(id);
     try{el.setPointerCapture(e.pointerId);}catch(err){}
     el.classList.add('dragging');
     positionCtl(el,e.clientX,e.clientY);
@@ -2593,7 +2802,8 @@ function openControlEditor(from){
   $('editOv').classList.remove('hidden');
   $('touch').classList.remove('hidden');
   $('pauseOv').classList.add('hidden');
-  $('editHint').textContent='Arraste cada botão para o lugar que você quiser.';
+  $('editHint').textContent='Arraste cada botão para o lugar que você quiser. Toque num botão e ajuste o tamanho:';
+  selectCtl(selectedCtl);
   AudioSys.init();AudioSys.resume();AudioSys.tone(620,0.08,'square',0.07);
 }
 function closeControlEditor(){
@@ -2611,11 +2821,54 @@ $('editDoneBtn').addEventListener('click',closeControlEditor);
 $('editResetBtn').addEventListener('click',function(){
   ctlLayout=null;
   try{localStorage.removeItem('kartHeroisControlesV1');}catch(e){}
-  applyControlLayout();
-  $('editHint').textContent='Posições restauradas! Arraste para ajustar de novo.';
+  applyControlLayout();updateEditSizeUI();
+  $('editHint').textContent='Posições e tamanhos restaurados! Arraste e ajuste de novo.';
   AudioSys.tone(520,0.09,'square',0.08);
 });
 applyControlLayout();
+$('editSizeMinus').addEventListener('click',function(){
+  setCtlScale(selectedCtl,ctlScale(selectedCtl)-0.1);AudioSys.tone(520,0.07,'square',0.07);});
+$('editSizePlus').addEventListener('click',function(){
+  setCtlScale(selectedCtl,ctlScale(selectedCtl)+0.1);AudioSys.tone(700,0.07,'square',0.07);});
+$('editSizeRange').addEventListener('input',function(){
+  setCtlScale(selectedCtl,this.value/100);});
+
+/* ---------- configurações: aceleração automática ou manual ---------- */
+var settingsReturn='menu';
+function renderSettings(){
+  $('gasAutoBtn').classList.toggle('sel',!!profile.autoGas);
+  $('gasManualBtn').classList.toggle('sel',!profile.autoGas);
+  $('settingsDesc').textContent=profile.autoGas
+    ?'O kart acelera sozinho, sem segurar botão. Segure o FREIO para frear ou fazer ré — soltou, ele volta a acelerar.'
+    :'Segure o botão ACELERAR para acelerar e solte para diminuir.';
+}
+function applyGasMode(){
+  var b=$('btnGas');
+  b.textContent=profile.autoGas?'AUTO':'ACELERAR';
+  b.classList.toggle('auto',!!profile.autoGas);
+  renderSettings();
+}
+function setAutoGas(v){
+  profile.autoGas=!!v;saveProfile();applyGasMode();
+  AudioSys.init();AudioSys.resume();AudioSys.tone(profile.autoGas?880:620,0.09,'square',0.08);
+}
+function openSettings(from){
+  settingsReturn=from||'menu';renderSettings();
+  $('settingsOv').classList.remove('hidden');
+  if(settingsReturn==='pause')$('pauseOv').classList.add('hidden');
+  AudioSys.init();AudioSys.resume();AudioSys.tone(620,0.08,'square',0.07);
+}
+function closeSettings(){
+  $('settingsOv').classList.add('hidden');
+  if(settingsReturn==='pause')$('pauseOv').classList.remove('hidden');
+  AudioSys.tone(700,0.09,'square',0.08);
+}
+$('settingsBtn').addEventListener('click',function(){openSettings('menu');});
+$('pauseSettingsBtn').addEventListener('click',function(){openSettings('pause');});
+$('settingsDoneBtn').addEventListener('click',closeSettings);
+$('gasAutoBtn').addEventListener('click',function(){setAutoGas(true);});
+$('gasManualBtn').addEventListener('click',function(){setAutoGas(false);});
+applyGasMode();
 
 var prePauseState='racing';
 function togglePause(){
@@ -2640,6 +2893,7 @@ function backToMenu(){
   $('hud').classList.add('hidden');$('touch').classList.add('hidden');
   $('pauseBtn').classList.add('hidden');$('menu').classList.remove('hidden');
   $('coinBox').classList.remove('hidden');$('editCtlBtn').classList.remove('hidden');$('verBadge').classList.remove('hidden');
+  $('settingsBtn').classList.remove('hidden');$('settingsOv').classList.add('hidden');
   ['screenGarage','screenShop','screenChar','screenTracks','screenDuel','screenRoom'].forEach(function(id){
     $(id).classList.add('hidden');});
   AudioSys.engine(0,false);
@@ -2693,7 +2947,10 @@ function updateRace(dt){
       if(r===player&&r.rouletteT>0.07){r.rouletteT=0;
         var id=POWER_IDS[Math.floor(Math.random()*POWER_IDS.length)];
         $('itemIcon').innerHTML=POWERS[id].svg;$('itemName').textContent='…';}
-      if(r.roulette<=0){r.item=rollPower(r);r.aiUseT=1.5+Math.random()*4;
+      if(r.roulette<=0){r.item=rollPower(r);
+          r.aiUseT=raceLevel==='dificil'?0.25+Math.random()*0.8:
+                   raceLevel==='medio'?0.7+Math.random()*1.6:
+                   2.5+Math.random()*4.5;
         if(r===player){updateItemHUD();AudioSys.tone(1046,0.16,'square',0.11);
           toast('Poder: '+POWERS[r.item].name+'!');}}
     }
@@ -2701,7 +2958,10 @@ function updateRace(dt){
     if(r.role==='ai'&&!guestSimAI){driveRemote(r,dt);return;} /* IA vem do anfitrião */
     var ctrl;
     if(r===player&&!spectator&&!r.finished)
-      ctrl={steer:steer,gas:input.gas,brake:input.brake,drift:input.drift};
+      /* automática: acelera sozinho no limite do equipamento; segurando o
+         freio ele freia/faz ré, soltou o freio volta a acelerar */
+      ctrl={steer:steer,gas:profile.autoGas?!input.brake:input.gas,
+            brake:input.brake,drift:input.drift};
     else ctrl=aiControl(r,dt);
     driveRacer(r,dt,ctrl);
   });
@@ -2812,17 +3072,28 @@ function updateCamera(dt){
   if(!player)return;
   var portrait=window.innerHeight>window.innerWidth;
   var pp=player.renderPos||player.pos,ph=player.renderHeading||0;
-  var back=(portrait?14.5:10.5)+clamp(Math.abs(player.speed),0,42)*0.09;
+  var spd=clamp(Math.abs(player.speed),0,42);
+  var back,height,lookAhead,targetFov,rate,lookRate;
+  if(spectator){ /* telão: enquadramento próprio, como antes */
+    back=(portrait?14.5:10.5)+spd*0.09;height=(portrait?6.2:4.6)+spd*0.02;
+    lookAhead=9;targetFov=player.boost>0?72:62;rate=2.3;lookRate=3.6;
+  }else{
+    /* câmera perto atrás do kart em qualquer velocidade: quase não
+       afasta com a velocidade, FOV quase não abre no turbo e o
+       acompanhamento é firme (suavização lenta deixava a câmera
+       atrasada metros atrás em alta velocidade, encolhendo o player) */
+    back=(portrait?8.8:6.8)+spd*0.01;height=(portrait?4.4:3.25)+spd*0.007;
+    lookAhead=portrait?6.0:5.2;
+    targetFov=player.boost>0?(portrait?62:59):(portrait?59:56);
+    rate=state==='countdown'?3.5:14;lookRate=14;
+  }
   var desired=new THREE.Vector3(
-    pp.x-Math.sin(ph)*back,
-    (portrait?6.2:4.6)+clamp(Math.abs(player.speed),0,42)*0.02,
-    pp.z-Math.cos(ph)*back);
-  camera.position.lerp(desired,1-Math.exp(-(spectator?2.3:state==='countdown'?2.2:5.5)*dt));
-  var lookTarget=new THREE.Vector3(pp.x+Math.sin(ph)*9,1.5,pp.z+Math.cos(ph)*9);
+    pp.x-Math.sin(ph)*back,height,pp.z-Math.cos(ph)*back);
+  camera.position.lerp(desired,1-Math.exp(-rate*dt));
+  var lookTarget=new THREE.Vector3(pp.x+Math.sin(ph)*lookAhead,1.35,pp.z+Math.cos(ph)*lookAhead);
   if(camLook.distanceTo(lookTarget)>(spectator?90:30))camLook.copy(lookTarget);
-  else camLook.lerp(lookTarget,1-Math.exp(-(spectator?3.6:9)*dt));
+  else camLook.lerp(lookTarget,1-Math.exp(-lookRate*dt));
   camera.lookAt(camLook);
-  var targetFov=player.boost>0?72:62;
   if(Math.abs(camera.fov-targetFov)>0.1){
     camera.fov=lerp(camera.fov,targetFov,1-Math.exp(-4*dt));camera.updateProjectionMatrix();}
   /* sombra ancorada na grade de texels: não desliza/treme com o kart */
@@ -2949,7 +3220,7 @@ function renderAllUI(){
   document.querySelectorAll('[data-level]').forEach(function(el){
     el.classList.toggle('sel',el.getAttribute('data-level')===profile.level);});
   $('duelInfo').innerHTML='Pista: <b>'+TRACKS[trackIdx].name+'</b> · Nível: <b>'+
-    LEVELS[profile.level].name+'</b> · '+LAPS+' voltas';
+    LEVELS[profile.level].name+'</b> · '+LAPS+' voltas · só vocês dois';
   /* sala cheia: nome, pista (só desbloqueadas) e nível de quem cria */
   var nameIn=$('roomNameInput');
   if(document.activeElement!==nameIn)nameIn.value=profile.name||'';
@@ -3101,6 +3372,7 @@ function openScreen(name){
   screen=name;renderAllUI();
   $('menu').classList.add('hidden');
   $('coinBox').classList.add('hidden');$('editCtlBtn').classList.add('hidden');
+  $('settingsBtn').classList.add('hidden');
   Object.keys(screenEls).forEach(function(k){
     $(screenEls[k]).classList.toggle('hidden',k!==name);});
   AudioSys.init();AudioSys.resume();AudioSys.tone(620,0.08,'square',0.07);
@@ -3111,6 +3383,7 @@ function closeScreen(){
   Object.keys(screenEls).forEach(function(k){$(screenEls[k]).classList.add('hidden');});
   $('menu').classList.remove('hidden');
   $('coinBox').classList.remove('hidden');$('editCtlBtn').classList.remove('hidden');
+  $('settingsBtn').classList.remove('hidden');
   renderAllUI();
 }
 document.querySelectorAll('[data-level]').forEach(function(el){
@@ -3131,11 +3404,12 @@ document.querySelectorAll('[data-back]').forEach(function(el){
 /* ---------- duelo e sala cheia (tempo real entre aparelhos) ----------
    Canal público MQTT sobre WebSocket seguro: todos entram no mesmo tópico
    pelo código de 6 dígitos e trocam posição/poderes ao vivo.
-   DUELO: 2 amigos + 8 do computador. SALA CHEIA: até 10 amigos (o
-   computador completa o grid) + até 2 espectadores no telão.
-   O anfitrião (quem criou) simula os pilotos do computador e manda as
+   DUELO: só os 2 jogadores, sem computador. SALA CHEIA: até 10 amigos (o
+   computador completa o grid até 10) + até 2 espectadores no telão.
+   Na sala, o anfitrião simula os pilotos do computador e manda as
    posições deles; cada amigo pilota o seu kart no seu aparelho. Se um
-   amigo cai, o anfitrião assume o kart dele como computador. */
+   amigo cai na sala, o computador assume o kart dele; no duelo, quem
+   ficou vence. Moedas só na corrida solo. */
 var duel={mode:null,role:null,code:null,client:null,connected:false,started:false,
   remoteInfo:null,sendT:0,lastRemoteAt:0,id:Math.random().toString(36).slice(2,10),
   joinTimer:null,waitTimer:null,members:{},memberOrder:[],spectators:{},
@@ -3327,25 +3601,12 @@ function duelDisconnect(notify,keepUI){
   }
 }
 function startDuelRace(){
-  /* anfitrião monta a corrida (pista e nível dele) e avisa o rival */
-  var LV=LEVELS[profile.level];
-  var cands=racers.filter(function(r){
-    if(r.idx>=12||r.idx===selected||r.idx===6+duel.remoteInfo.charIdx)return false;
-    if(CHARACTERS[r.charIdx].surpresa&&!profile.owned[r.charIdx]&&
-       duel.remoteInfo.charIdx!==r.charIdx)return false;
-    return true;});
-  cands.sort(function(a,b){return (a.idx<6?0:1)-(b.idx<6?0:1)||Math.random()-0.5;});
-  var ai=cands.slice(0,8).map(function(r,i){
-    var budget=Math.round(LV.budgetMin+(LV.budgetMax-LV.budgetMin)*i/7);
-    return {idx:r.idx,kart:Math.floor(Math.random()*4),
-      upgrades:randomUpgrades(budget),
-      skill:LV.skillMin+Math.random()*(LV.skillMax-LV.skillMin),
-      offset:(Math.random()*2-1)*2.6,
-      color:KART_PAINT[r.idx%KART_PAINT.length]};});
+  /* duelo é só os 2 jogadores: anfitrião avisa o rival (pista/nível dele)
+     e os dois largam lado a lado, sem nenhum kart do computador */
   var startAt=Date.now()+4500;
-  netSend({t:'start',hostInfo:myInfo(),ai:ai,track:trackIdx,level:profile.level,startAt:startAt});
+  netSend({t:'start',hostInfo:myInfo(),track:trackIdx,level:profile.level,startAt:startAt});
   duel.started=true;clearInterval(duel.joinTimer);
-  startCountdown({mode:'duel',remote:duel.remoteInfo,ai:ai,level:profile.level,startAt:startAt});
+  startCountdown({mode:'duel',remote:duel.remoteInfo,level:profile.level,startAt:startAt});
 }
 /* ---------- sala cheia: montar e preparar a corrida ---------- */
 function startRoomRace(){
@@ -3363,7 +3624,7 @@ function startRoomRace(){
   var allowed=[0,1,2,3,4,5].filter(function(i){
     return !(CHARACTERS[i].surpresa&&!profile.owned[i]);});
   allowed.sort(function(){return Math.random()-0.5;});
-  var fill=10-entries.length;
+  var fill=Math.max(0,10-entries.length); /* sala cheia: grid de 10 completo */
   for(var i=0;i<fill;i++){
     var charIdx=allowed[i%allowed.length];
     var nm=RIVAL_NAMES[charIdx];
@@ -3372,7 +3633,7 @@ function startRoomRace(){
     var budget=fill>1?Math.round(LV.budgetMin+(LV.budgetMax-LV.budgetMin)*i/(fill-1))
                      :LV.budgetMax;
     entries.push({id:'ai-'+i,kind:'ai',name:nm,charIdx:charIdx,
-      kart:Math.floor(Math.random()*4),
+      kart:aiKartForLevel(),
       color:KART_PAINT[(members.length+i)%KART_PAINT.length],
       upgrades:randomUpgrades(budget),
       skill:LV.skillMin+Math.random()*(LV.skillMax-LV.skillMin),
@@ -3447,18 +3708,15 @@ function handleNet(msg){
     duel.remoteInfo=cleanInfo(msg.hostInfo);duel.started=true;
     clearInterval(duel.joinTimer);
     if(msg.track!==trackIdx)buildTrack(msg.track); /* pista do anfitrião, mesmo bloqueada p/ o convidado */
-    startCountdown({mode:'duel',remote:duel.remoteInfo,ai:msg.ai,level:msg.level,startAt:msg.startAt});
+    startCountdown({mode:'duel',remote:duel.remoteInfo,level:msg.level,startAt:msg.startAt});
   }
   else if(msg.t==='rematch'){
     if(duel.role==='host'&&duel.remoteInfo){duel.started=false;startDuelRace();}
     else toast('O rival quer correr de novo!');
   }
   else if(msg.t==='bye'){
-    if(state==='racing'||state==='countdown'){
-      toast('O rival saiu do duelo');
-      if(remoteRacer&&remoteRacer.role==='remote'){
-        remoteRacer.role='ai';remoteRacer.aiSkill=0.97;}
-    }else if(!duel.started)duelStatus('O rival saiu. Tente de novo.');
+    if(state==='racing'||state==='countdown')endDuelWalkover();
+    else if(!duel.started)duelStatus('O rival saiu. Tente de novo.');
   }
   else if(msg.t==='state'||msg.t==='power'||msg.t==='spin'||msg.t==='box'){
     handleRaceNet(msg);
@@ -3537,7 +3795,7 @@ function handleRoomNet(msg){
       delete duel.spectators[msg.from];
       if((state==='racing'||state==='countdown')&&wasMember){
         var r=racersBySlot[duel.slotById[msg.from]];
-        if(r&&r.role==='remote'){r.role='ai';r.aiSkill=0.97;
+        if(r&&r.role==='remote'){r.role='ai';r.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;
           netSend({t:'takeover',slot:r.slot});
           toast(r.displayName+' saiu — computador assumiu');}
       }else if(!duel.started){broadcastRoster();renderRoom();}
@@ -3546,7 +3804,7 @@ function handleRoomNet(msg){
       else if(state==='racing'||state==='countdown'){
         hostGone=true;
         raceRacers.forEach(function(r){
-          if(r.netId===duel.hostId&&r.role==='remote'){r.role='ai';r.aiSkill=0.97;}
+          if(r.netId===duel.hostId&&r.role==='remote'){r.role='ai';r.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;}
         });
         toast('Anfitrião saiu — computador assumiu');
       }
@@ -3554,7 +3812,7 @@ function handleRoomNet(msg){
   }
   else if(msg.t==='takeover'&&msg.from===duel.hostId){
     var rt=racersBySlot[msg.slot];
-    if(rt&&rt.role==='remote'){rt.role='ai';rt.aiSkill=0.97;}
+    if(rt&&rt.role==='remote'){rt.role='ai';rt.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;}
   }
   else if(msg.t==='state'||msg.t==='power'||msg.t==='spin'||msg.t==='box'){
     handleRaceNet(msg);
@@ -3632,16 +3890,15 @@ function netTick(dt){
   var now=Date.now();
   if(raceMode==='duel'&&remoteRacer&&remoteRacer.role==='remote'&&
      duel.lastRemoteAt&&now-duel.lastRemoteAt>7000){
-    toast('O rival desconectou');
-    remoteRacer.role='ai';remoteRacer.aiSkill=0.97;
     duel.lastRemoteAt=0;
+    endDuelWalkover(); /* desconectou: vitória de quem ficou */
   }
   if(raceMode==='room'&&duel.role==='host'){
     /* amigo que caiu: o computador assume o kart dele, sem travar a sala */
     raceRacers.forEach(function(r){
       if(r.role==='remote'&&r.netId&&duel.memberSeen[r.netId]&&
          now-duel.memberSeen[r.netId]>7000){
-        r.role='ai';r.aiSkill=0.97;
+        r.role='ai';r.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;
         netSend({t:'takeover',slot:r.slot});
         toast(r.displayName+' desconectou — computador assumiu');
       }
@@ -3651,14 +3908,14 @@ function netTick(dt){
      now-duel.lastHostAt>7000&&!hostGone){
     hostGone=true;
     raceRacers.forEach(function(r){
-      if(r.netId===duel.hostId&&r.role==='remote'){r.role='ai';r.aiSkill=0.97;}
+      if(r.netId===duel.hostId&&r.role==='remote'){r.role='ai';r.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;}
     });
     toast('Anfitrião desconectou — computador assumiu');
   }
   if(spectator&&hostGone){
     raceRacers.forEach(function(r){
       if(r.role==='remote'&&r.netId&&duel.memberSeen[r.netId]&&
-         now-duel.memberSeen[r.netId]>7000){r.role='ai';r.aiSkill=0.97;}
+         now-duel.memberSeen[r.netId]>7000){r.role='ai';r.aiSkill=(LEVELS[raceLevel].skillMin+LEVELS[raceLevel].skillMax)/2;}
     });
   }
 }
@@ -3804,8 +4061,13 @@ window.__kart={get state(){return state;},get screen(){return screen;},racers:ra
   get raceLevel(){return raceLevel;},
   get raceMode(){return raceMode;},get spectator(){return spectator;},
   buildTrack:buildTrack,renderRoom:renderRoom,startRoom:startRoomRace,
+  startRace:startCountdown,prepareRoom:prepareRoomRace,rivalLeft:endDuelWalkover,
+  get duelWalkover(){return duelWalkover;},
   editControls:openControlEditor,closeControls:closeControlEditor,
   get ctlLayout(){return ctlLayout;},get editingControls(){return editingControls;},
+  selectCtl:selectCtl,setCtlScale:setCtlScale,get selectedCtl(){return selectedCtl;},
+  openSettings:openSettings,closeSettings:closeSettings,setAutoGas:setAutoGas,
+  get autoGas(){return profile.autoGas;},get camera(){return camera;},
   setUnlocked:function(n){profile.tracksUnlocked=n;saveProfile();renderAllUI();},
   start:function(){startCountdown({mode:'solo'});},select:selectChar,
   open:openScreen,close:closeScreen,pickTrack:pickTrack,
