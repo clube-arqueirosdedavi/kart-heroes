@@ -633,6 +633,48 @@
     #editBar{margin-top:12px}
   }
 
+  /* ---------- v7: botões do menu menores, menu limpo, versão 1.0 ---------- */
+  .iconBtn{width:clamp(34px,9.5dvh,44px);height:clamp(34px,9.5dvh,44px);border-radius:12px}
+  .iconBtn svg{width:55%;height:55%}
+  #pauseBtn{right:calc(16px + env(safe-area-inset-right) + clamp(34px,9.5dvh,44px))}
+  #editCtlBtn{height:clamp(34px,9.5dvh,44px);padding:0 12px;border-radius:12px;
+    right:calc(16px + env(safe-area-inset-right) + clamp(34px,9.5dvh,44px));
+    font-size:clamp(12px,3.4dvh,15px)}
+  #itemBox{right:calc(22px + env(safe-area-inset-right) + 2*clamp(34px,9.5dvh,44px))}
+  #verBadge{right:calc(10px + env(safe-area-inset-right));
+    bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:9.5px;font-weight:700;padding:2px 8px;background:rgba(0,0,0,.38)}
+  .creditFoot{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);
+    font-size:10px;line-height:1.45;font-weight:600;text-align:center;color:rgba(255,255,255,.72)}
+  @media (orientation:landscape){
+    #menu{padding:max(8px,env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+      calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+      calc(12px + env(safe-area-inset-left))}
+    #logo{width:min(460px,40vw,68dvh)}
+    #menuDock{width:min(420px,41vw);gap:5px}
+    .menuRow,#selChips,#levelRow,#nameRow{gap:5px}
+    #menuNameInput{font-size:15px;padding:6px 12px;border-width:2.5px;border-radius:12px}
+    #coinBox{font-size:15px;padding:0 12px 0 9px;border-width:2px}
+    #coinBox .coin{width:19px;height:19px;font-size:12px;margin-right:5px;vertical-align:-4px}
+    .chip{font-size:clamp(10px,1.28vw,12.5px);padding:4px 4px;border-width:2px;border-radius:11px}
+    .lvlBtn{font-size:clamp(12px,3.4dvh,16px);padding:6px 4px;border-width:2.5px;border-radius:11px;line-height:1.1}
+    #runBtn{font-size:clamp(21px,5.4dvh,33px);padding:7px 16px;line-height:1.1;
+      box-shadow:0 4px 0 #a83c08,0 10px 20px rgba(0,0,0,.4)}
+    .menuBtn{font-size:clamp(13px,3.6dvh,19px);padding:7px 4px;border-width:2.5px;border-radius:13px;
+      line-height:1.1;box-shadow:0 4px 0 rgba(6,40,70,.85),0 8px 16px rgba(0,0,0,.32)}
+  }
+  @media (orientation:landscape) and (max-width:699px){
+    #menuDock{width:44vw}
+    .chip{font-size:10px;padding:4px 3px}
+  }
+  @media (orientation:portrait){
+    #menuDock{width:min(460px,92vw);gap:7px}
+    #menuNameInput{font-size:16px;padding:8px 12px}
+    .chip{font-size:13.5px;padding:6px}
+    .lvlBtn{font-size:15px;padding:9px 4px}
+    #runBtn{font-size:clamp(24px,7.4vw,34px);padding:10px 16px}
+    .menuBtn{font-size:clamp(14px,4.4vw,20px);padding:10px 4px}
+  }
 </style>
 </head>
 <body>
@@ -684,6 +726,7 @@
   <div id="garageRows"></div>
   <div class="attrBox"><div style="font-size:19px;font-weight:900;text-align:center">COR DO KART</div>
     <div class="swatches" id="swatches"></div></div>
+  <div class="creditFoot">"A Fun Racing Kart That Would Look Good In A Mario Kart Game" by KerwinExtrude, generated with Sloyd, licensed under CC BY 4.0 · Personagens KayKit (CC0) · Karts Kenney e Mint (CC0) · Fonte Luckiest Guy (Apache 2.0)</div>
 </div></div>
 
 <div class="screen hidden" id="screenShop"><div class="sheet">
@@ -693,6 +736,7 @@
   <div class="gridCards" id="shopCards"></div>
   <div class="secTitle">KARTS</div>
   <div class="gridCards" id="shopKartCards"></div>
+  <div class="creditFoot">"A Fun Racing Kart That Would Look Good In A Mario Kart Game" by KerwinExtrude, generated with Sloyd, licensed under CC BY 4.0 · Personagens KayKit (CC0) · Karts Kenney e Mint (CC0) · Fonte Luckiest Guy (Apache 2.0)</div>
 </div></div>
 
 <div class="screen hidden" id="screenChar"><div class="sheet">
@@ -803,8 +847,7 @@
 <button class="iconBtn hidden" id="pauseBtn" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <button id="editCtlBtn" aria-label="Editar posição dos botões de controle">✋ Controles</button>
 <button class="iconBtn" id="soundBtn" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 24 24" id="soundIco"><path d="M3 9v6h4l6 5V4L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg></button>
-<div id="credit">"A Fun Racing Kart That Would Look Good In A Mario Kart Game" by KerwinExtrude, generated with Sloyd, licensed under CC BY 4.0 · Personagens KayKit (CC0) · Karts Kenney e Mint (CC0) · Fonte Luckiest Guy (Apache 2.0)</div>
-<div id="verBadge">versão 6</div>
+<div id="verBadge">versão 1.0</div>
 
 <div class="overlay hidden" id="pauseOv">
   <div class="panel"><h2>PAUSA</h2>
@@ -2009,7 +2052,7 @@ function startCountdown(cfg){
     $(id).classList.add('hidden');});
   $('resultOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
   $('hud').classList.remove('hidden');$('touch').classList.remove('hidden');
-  $('credit').classList.add('hidden');$('coinBox').classList.add('hidden');$('editCtlBtn').classList.add('hidden');$('verBadge').classList.add('hidden');
+  $('coinBox').classList.add('hidden');$('editCtlBtn').classList.add('hidden');$('verBadge').classList.add('hidden');
   $('pauseBtn').classList.remove('hidden');
   var portrait=window.innerHeight>window.innerWidth,back=portrait?14.5:10.5;
   camera.position.set(player.pos.x-Math.sin(player.heading)*back,portrait?6.2:4.6,
@@ -2596,7 +2639,7 @@ function backToMenu(){
   $('resultOv').classList.add('hidden');$('pauseOv').classList.add('hidden');
   $('hud').classList.add('hidden');$('touch').classList.add('hidden');
   $('pauseBtn').classList.add('hidden');$('menu').classList.remove('hidden');
-  $('credit').classList.remove('hidden');$('coinBox').classList.remove('hidden');$('editCtlBtn').classList.remove('hidden');$('verBadge').classList.remove('hidden');
+  $('coinBox').classList.remove('hidden');$('editCtlBtn').classList.remove('hidden');$('verBadge').classList.remove('hidden');
   ['screenGarage','screenShop','screenChar','screenTracks','screenDuel','screenRoom'].forEach(function(id){
     $(id).classList.add('hidden');});
   AudioSys.engine(0,false);
